@@ -1,0 +1,2 @@
+# Live classroom
+Teachers open a classroom for a course; enrolled students join. Signalling goes over `/ws/classroom/<id>/` (Django Channels, access checked per connection). Media is a peer-to-peer mesh with no STUN/TURN servers, so it works on one LAN and suits small groups. Browsers require HTTPS or `localhost` for camera/microphone; unsupported browsers see a message and can still use text chat. Production with several workers needs Redis for the channel layer (`REDIS_URL`).

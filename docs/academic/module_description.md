@@ -1,0 +1,2 @@
+# Module descriptions
+See docs/architecture.md for the responsibility of each module: users, academics, courses, assessments, community, library, attendance, certificates, gamification, audit, system, ai_assistant, classroom, reports, core.

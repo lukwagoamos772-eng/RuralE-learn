@@ -1,0 +1,2 @@
+# System architecture
+User -> responsive browser -> HTML/CSS/JavaScript (ES modules, PWA) -> REST API -> Django REST Framework -> application modules -> PostgreSQL/SQLite -> media storage -> optional Redis -> optional Ollama -> optional Whisper -> WebRTC/Channels. See docs/architecture.md.

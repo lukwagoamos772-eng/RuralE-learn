@@ -1,0 +1,2 @@
+# Testing strategy
+Unit and API tests with Django's test runner (authentication, permissions, grading, uploads, progress, certificates, parent privacy); framework checks (`check`, `makemigrations --check`); static JavaScript syntax/import checks; manual end-to-end acceptance scenario (admin -> teacher -> student -> parent) on phone, tablet and desktop in light, dark and offline conditions; security review checklist. See docs/testing.md.

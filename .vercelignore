@@ -1,0 +1,14 @@
+.git
+.env
+.venv
+venv
+backend
+build
+data
+deployment
+dist
+docker
+docs
+frontend/tests
+*.sqlite3
+*.log

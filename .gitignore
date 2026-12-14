@@ -1,0 +1,17 @@
+.env
+*.pyc
+__pycache__/
+.venv/
+venv/
+data/
+*.sqlite3
+backend/staticfiles/
+dist/
+build/
+*.log
+node_modules/
+.idea/
+.vscode/
+*.pem
+*.key
+.vercel/

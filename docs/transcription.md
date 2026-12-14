@@ -1,0 +1,2 @@
+# Transcription
+Optional. `pip install faster-whisper` (and ffmpeg for some formats). After a teacher uploads a video, a background thread transcribes it (status Queued -> Processing -> Completed/Failed). Students get captions (`/files/resources/<id>/captions.vtt`) and a searchable transcript; clicking a hit seeks the video. If the engine is missing the Transcribe button returns a clear 503 message.

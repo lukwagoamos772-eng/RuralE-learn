@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sign In · RuralLearn</title>
+<meta name="description" content="RuralLearn: offline-friendly learning for rural schools.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#0d4b8c">
+<link rel="manifest" href="/manifest.json">
+<link rel="icon" href="/ui/assets/icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/ui/assets/icons/icon-192.png">
+<script src="/ui/js/core/theme-init.js"></script>
+<link rel="stylesheet" href="/ui/css/variables.css">
+<link rel="stylesheet" href="/ui/css/reset.css">
+<link rel="stylesheet" href="/ui/css/style.css">
+<link rel="stylesheet" href="/ui/css/layout.css">
+<link rel="stylesheet" href="/ui/css/forms.css">
+<link rel="stylesheet" href="/ui/css/tables.css">
+<link rel="stylesheet" href="/ui/css/dashboard.css">
+<link rel="stylesheet" href="/ui/css/animations.css">
+<link rel="stylesheet" href="/ui/css/responsive.css">
+<link rel="stylesheet" href="/ui/css/accessibility.css">
+<link rel="stylesheet" href="/ui/css/print.css">
+</head>
+<body data-page="login" class="auth-split-body">
+<div class="auth-split-wrap">
+  <div class="auth-split-card">
+    <aside class="auth-brand-pane" aria-label="About RuralLearn">
+      <div class="auth-brand-arc" aria-hidden="true"></div>
+      <div class="auth-sphere auth-sphere-1" aria-hidden="true"></div>
+      <div class="auth-sphere auth-sphere-2" aria-hidden="true"></div>
+      <div class="auth-brand-copy">
+        <p class="auth-welcome-kicker">WELCOME TO</p>
+        <p class="auth-welcome-brand">RuralLearn</p>
+        <p class="auth-welcome-desc">RuralLearn is a learning management system designed for schools where Internet access is slow, expensive or unreliable</p>
+      </div>
+    </aside>
+
+    <main class="auth-form-pane" id="main">
+      <div class="auth-top-bar">
+        <a class="auth-home-link" href="/">Home</a>
+      </div>
+
+      <div class="auth-form-stage" id="auth-stage">
+        <h1 class="auth-heading" id="auth-title">Sign In</h1>
+        <p class="auth-subtitle" id="auth-subtitle">Your dream site for academic excellence</p>
+        <div id="auth-note"></div>
+        <div id="auth-form" aria-live="polite"><span class="spinner" role="status" aria-label="Loading"></span></div>
+        <p class="auth-switch-row" id="auth-switch-row">Do you have an account? <a href="/register/" data-auth-switch="register">Sign Up</a></p>
+      </div>
+    </main>
+
+    <div class="auth-sphere auth-sphere-3" aria-hidden="true"></div>
+  </div>
+</div>
+<script type="module" src="/ui/js/pages/auth-pages.js"></script>
+</body>
+</html>

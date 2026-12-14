@@ -1,0 +1,2 @@
+# Objectives
+1. Deliver courses, video, PDF and text lessons from a local server. 2. Provide quizzes with automatic grading and assignments with teacher grading. 3. Track progress, attendance and achievements. 4. Offer role-based portals for administrators, teachers, students and parents. 5. Work on low bandwidth and offline-capable devices (PWA). 6. Provide optional local AI tutoring and transcription without paid services. 7. Be secure, auditable and easy to deploy (Windows exe, LAN, Docker).

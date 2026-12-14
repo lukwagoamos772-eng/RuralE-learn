@@ -1,0 +1,13 @@
+[Unit]
+Description=RuralLearn (gunicorn/uvicorn)
+After=network.target postgresql.service
+
+[Service]
+User=rurallearn
+WorkingDirectory=/opt/rurallearn/backend
+EnvironmentFile=/opt/rurallearn/.env
+ExecStart=/opt/rurallearn/.venv/bin/gunicorn config.asgi:application -c gunicorn.conf.py
+Restart=always
+
+[Install]
+WantedBy=multi-user.target

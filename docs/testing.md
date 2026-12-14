@@ -1,0 +1,4 @@
+# Testing
+`python manage.py test tests --settings=config.settings.testing`. Covered: registration/login/logout/refresh, lockout, role routing, permission denial, error format, enrolment rules, lesson completion and idempotent points, quiz grading and answer hiding, attempt limits, assignment upload validation/grading/privacy, course completion -> certificate -> public verification, parent privacy, upload validator, CSP headers, CSV injection, configurable grading, AI-unavailable behaviour. Also run `check` and `makemigrations --check`. Frontend: `node --check` on every module; manual browser pass on phone/tablet/desktop, dark/light, reduced motion.
+
+Also: `node --test frontend/tests/core.test.mjs` (utility and validation unit tests, run without a browser). CI: `.github/workflows/ci.yml`. New-feature tests live in `backend/tests/test_features.py` (search scoping, reminders, email opt-in, learning time, weak lessons, attendance bonus, report ownership).

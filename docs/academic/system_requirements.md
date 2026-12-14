@@ -1,0 +1,2 @@
+# System requirements
+Server: 64-bit PC or VM, 4 GB RAM (8 GB with AI), 20 GB+ disk, Windows 10+/Linux, Python 3.12+. Network: LAN/Wi-Fi access point. Clients: current Chrome, Edge, Firefox, Safari, Android Chrome, iOS Safari; screens from 320 px wide. Optional: Ollama (4–8 GB RAM for small models), faster-whisper, PostgreSQL 16, Redis, Docker.

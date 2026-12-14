@@ -1,0 +1,2 @@
+# Future improvements
+Celery workers for transcription; embedding-based retrieval for the AI companion; SFU media server for larger classrooms; native mobile wrappers; SMS notifications; multilingual interface; offline lesson downloads; two-factor authentication; automated browser end-to-end tests; data import/export for student records.

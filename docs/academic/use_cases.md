@@ -1,0 +1,2 @@
+# Use cases
+UC1 Student studies a lesson and completes it. UC2 Student takes a timed quiz and sees the result. UC3 Student submits an assignment and receives feedback. UC4 Teacher builds a course with video and PDF. UC5 Teacher grades submissions and records attendance. UC6 Parent reviews a child's progress. UC7 Administrator manages users, backups and settings. UC8 Employer verifies a certificate. UC9 Student asks the AI companion about course material. UC10 Teacher runs a live classroom on the LAN.

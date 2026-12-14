@@ -1,0 +1,2 @@
+# Administrator manual
+Create users (Users), link parents to students (Parent Links), define Subjects and Classes, assign teachers to courses, enrol classes. Review Audit Logs; create and restore Backups (Backups page); watch System Health; set institution name, limits, grading scale and feature switches in System Settings. Moderate the forum via Discussions > Moderation. The Django admin at `/django-admin/` is for technical administrators.

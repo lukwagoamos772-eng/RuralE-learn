@@ -1,0 +1,4 @@
+:focus-visible{outline:3px solid var(--color-secondary);outline-offset:2px;border-radius:4px}
+.skip-link{position:absolute;left:-999px;top:0;background:var(--color-primary);color:var(--color-on-primary);padding:.6rem 1rem;z-index:500}.skip-link:focus{left:.5rem;top:.5rem}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}}
+@media (forced-colors:active){.btn,.card,.badge{border:1px solid CanvasText}}

@@ -1,0 +1,4 @@
+# Optional features (the core LMS runs without these)
+faster-whisper>=1.0      # local video transcription
+django-storages[s3]>=1.14  # MinIO / S3 object storage
+pyinstaller>=6.8         # Windows executable packaging

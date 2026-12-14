@@ -1,0 +1,10 @@
+.field{margin-bottom:1rem}.field label{display:block;font-weight:600;margin-bottom:.3rem;color:var(--color-text)}.field .req{color:var(--color-danger);margin-left:.2rem}
+.field input:not([type=checkbox]):not([type=radio]):not([type=file]),.field select,.field textarea{width:100%;min-height:46px;padding:.6rem .8rem;border-radius:var(--radius-sm);border:1px solid var(--color-border);background:var(--color-surface);color:var(--color-text);transition:border-color .2s,box-shadow .2s}
+.field textarea{min-height:110px;resize:vertical}.field select[multiple]{min-height:140px}
+.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--color-primary);box-shadow:0 0 0 3px color-mix(in srgb,var(--color-primary) 25%,transparent)}
+.field.check label{display:flex;align-items:center;gap:.6rem;min-height:44px;font-weight:500;color:var(--color-text)}.field.check input{width:22px;height:22px}
+.field .hint{font-size:.85rem;color:var(--color-muted);margin-top:.25rem}.field .error{color:var(--color-danger);font-size:.88rem;margin-top:.25rem}
+.field [aria-invalid="true"]{border-color:var(--color-danger)}
+.form-actions{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.5rem}
+.upload-progress{margin-top:.5rem}
+.toolbar{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin-bottom:1rem}.toolbar input[type=search],.toolbar select{min-height:44px;padding:.4rem .7rem;border:1px solid var(--color-border);border-radius:var(--radius-sm);background:var(--color-surface);color:var(--color-text)}.toolbar input[type=search]{flex:1;min-width:180px}

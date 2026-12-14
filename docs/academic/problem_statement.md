@@ -1,0 +1,2 @@
+# Problem statement
+Many rural schools lack stable and affordable Internet, so cloud LMS platforms are unusable. Teachers cannot share multimedia content reliably, learners cannot practise or be assessed, and parents cannot follow progress. Existing tools depend on external CDNs, paid APIs or constant connectivity. A self-hosted, lightweight LMS that works on a local network is needed.

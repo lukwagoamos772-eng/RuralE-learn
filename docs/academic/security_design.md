@@ -1,0 +1,2 @@
+# Security design
+Defence in depth: authentication hardening, server-side authorisation at queryset level, secure uploads, private media delivery, CSP and headers, audit trail, secrets in environment variables, safe error handling. See docs/security.md.

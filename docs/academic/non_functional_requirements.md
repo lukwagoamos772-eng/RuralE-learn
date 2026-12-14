@@ -1,0 +1,2 @@
+# Non-functional requirements
+Security (hashing, RBAC, validation, headers, audit). Performance (pagination, query optimisation, gzip, caching of static files). Usability (responsive, accessible, themes, 44 px touch targets). Reliability (transactions, backups, graceful degradation of optional services). Portability (SQLite/PostgreSQL, Windows/Linux). Maintainability (modular apps, services layer, tests). Independence from the Internet (no CDNs, no external auth, no paid APIs). Localisation readiness (Django i18n, Africa/Kampala timezone).

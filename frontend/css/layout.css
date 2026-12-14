@@ -1,0 +1,25 @@
+.site-header{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--color-surface) 90%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--color-border);padding-top:var(--safe-top);transition:background-color .25s,border-color .25s}
+.site-header .container{display:flex;align-items:center;gap:1rem;min-height:var(--header-h)}
+.site-nav{display:flex;gap:.25rem;align-items:center;margin-left:auto;flex-wrap:wrap}.site-nav a:not(.btn){padding:.5rem .7rem;border-radius:var(--radius-sm);text-decoration:none;color:var(--color-text);font-weight:500}
+.site-nav a:not(.btn):hover,.site-nav a[aria-current="page"]{background:var(--color-surface-2)}
+.menu-toggle{display:none}
+.site-footer{background:color-mix(in srgb,var(--color-surface) 92%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:1px solid var(--color-border);padding:2rem 0 calc(2rem + var(--safe-bottom));margin-top:2rem}
+.site-footer .cols{display:grid;gap:1.5rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr))}.site-footer ul{list-style:none;padding:0;margin:0}.site-footer li{margin:.35rem 0}
+select.theme-select{min-height:40px;border-radius:var(--radius-sm);border:1px solid var(--color-border);background:var(--color-surface);color:var(--color-text);padding:0 .5rem;outline:none}
+select.theme-select option{background:var(--color-background);color:var(--color-text)}
+/* app shell */
+.app{display:grid;grid-template-columns:var(--sidebar-w) minmax(0,1fr);grid-template-rows:auto 1fr;min-height:100dvh}
+.app-header{grid-column:1/-1;position:sticky;top:0;z-index:60;display:flex;align-items:center;gap:.75rem;padding:var(--safe-top) max(1rem,var(--safe-right)) 0 max(1rem,var(--safe-left));min-height:calc(var(--header-h) + var(--safe-top));background:var(--color-surface);border-bottom:1px solid var(--color-border)}
+.app-header .grow{flex:1}
+.sidebar{grid-row:2;position:sticky;top:calc(var(--header-h) + var(--safe-top));align-self:start;height:calc(100dvh - var(--header-h) - var(--safe-top));overflow-y:auto;background:var(--color-surface);border-right:1px solid var(--color-border);padding:1rem .75rem calc(1rem + var(--safe-bottom));padding-left:max(.75rem,var(--safe-left))}
+.sidebar a{display:flex;align-items:center;gap:.7rem;min-height:44px;padding:.5rem .75rem;border-radius:var(--radius-sm);text-decoration:none;color:var(--color-text);font-weight:500;transition:background-color .2s}
+.sidebar a:hover{background:var(--color-surface-2)}.sidebar a[aria-current="page"]{background:color-mix(in srgb,var(--color-primary) 14%,transparent);color:var(--color-primary);font-weight:700}
+.app-main{grid-row:2;min-width:0;padding:1.25rem max(1rem,var(--safe-right)) calc(1.5rem + var(--safe-bottom)) 1rem}
+.page-head{display:flex;flex-wrap:wrap;gap:.75rem;justify-content:space-between;align-items:center;margin-bottom:1rem}.page-head h1{margin:0}
+.backdrop{position:fixed;inset:0;background:rgba(0,0,0,.5);opacity:0;pointer-events:none;transition:opacity .25s;z-index:70}
+.bottom-nav{display:none}
+.bell{position:relative}.bell .count{position:absolute;top:2px;right:2px;min-width:18px;height:18px;padding:0 4px;border-radius:99px;background:var(--color-danger);color:#fff;font-size:.7rem;display:grid;place-items:center}
+.sync{font-size:.78rem;padding:.2rem .6rem;border-radius:99px;border:1px solid var(--color-border);background:var(--color-surface-2)}
+.sync.offline{color:var(--color-warning)}.sync.ok{color:var(--color-success)}
+.user-menu{position:relative}.user-menu .menu{position:absolute;right:0;top:calc(100% + 6px);min-width:200px;background:var(--color-surface);border:1px solid var(--color-border);border-radius:var(--radius-sm);box-shadow:var(--shadow-md);padding:.4rem;z-index:80}
+.user-menu .menu a,.user-menu .menu button{display:flex;gap:.5rem;width:100%;min-height:40px;align-items:center;padding:.4rem .6rem;border:0;background:none;border-radius:6px;text-decoration:none;color:var(--color-text);cursor:pointer;text-align:left}.user-menu .menu a:hover,.user-menu .menu button:hover{background:var(--color-surface-2)}

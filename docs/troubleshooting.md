@@ -1,0 +1,2 @@
+# Troubleshooting
+Other devices cannot connect: use the server's IPv4 address (not 127.0.0.1), same Wi-Fi/LAN, allow Python through Windows Firewall. `no such table`: run `makemigrations` then `migrate`. Static files missing in production: `collectstatic`. Camera blocked: use HTTPS or localhost. Video will not seek: ensure the proxy forwards `Range` headers. AI unavailable: start Ollama and check `/admin/health/`. 403 after logging in elsewhere: log out and in again (session/JWT roles must match).
