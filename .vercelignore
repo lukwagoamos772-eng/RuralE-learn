@@ -2,7 +2,8 @@
 .env
 .venv
 venv
-backend
+backend/.venv
+backend/tests
 build
 data
 deployment
@@ -12,3 +13,4 @@ docs
 frontend/tests
 *.sqlite3
 *.log
+__pycache__

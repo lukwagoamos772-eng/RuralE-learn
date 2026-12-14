@@ -1,5 +1,6 @@
 """Shared Django settings. Environment-specific files import from here."""
 import os
+import tempfile
 from datetime import timedelta
 from pathlib import Path
 from urllib.parse import parse_qs, unquote, urlparse
@@ -47,7 +48,9 @@ SITE_URL = env("SITE_URL", "http://127.0.0.1:8000").rstrip("/")
 _version_file = PROJECT_ROOT / "VERSION"
 APP_VERSION = _version_file.read_text().strip() if _version_file.exists() else "1.0.0"
 
-DATA_DIR = Path(env("DATA_DIR", str(PROJECT_ROOT / "data")))
+IS_VERCEL = env_bool("VERCEL", False)
+_default_data_dir = os.path.join(tempfile.gettempdir(), "rurallearn_data") if IS_VERCEL else str(PROJECT_ROOT / "data")
+DATA_DIR = Path(env("DATA_DIR", _default_data_dir))
 DATA_DIR.mkdir(parents=True, exist_ok=True)
 FRONTEND_DIR = Path(env("FRONTEND_DIR", str(PROJECT_ROOT / "frontend")))
 MEDIA_ROOT = Path(env("MEDIA_ROOT", str(DATA_DIR / "media")))

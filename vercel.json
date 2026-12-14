@@ -1,5 +1,57 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "framework": null,
-  "buildCommand": "node scripts/vercel-build.mjs"
+  "services": {
+    "frontend": {
+      "root": "frontend",
+      "headers": [
+        {
+          "source": "/service-worker.js",
+          "headers": [
+            { "key": "Service-Worker-Allowed", "value": "/" },
+            { "key": "Cache-Control", "value": "no-cache" }
+          ]
+        }
+      ],
+      "rewrites": [
+        { "source": "/ui/(.*)", "destination": "/$1" },
+        { "source": "/about", "destination": "/about.html" },
+        { "source": "/about/", "destination": "/about.html" },
+        { "source": "/contact", "destination": "/contact.html" },
+        { "source": "/contact/", "destination": "/contact.html" },
+        { "source": "/faq", "destination": "/faq.html" },
+        { "source": "/faq/", "destination": "/faq.html" },
+        { "source": "/terms", "destination": "/terms.html" },
+        { "source": "/terms/", "destination": "/terms.html" },
+        { "source": "/privacy", "destination": "/privacy.html" },
+        { "source": "/privacy/", "destination": "/privacy.html" },
+        { "source": "/offline", "destination": "/offline.html" },
+        { "source": "/offline/", "destination": "/offline.html" },
+        { "source": "/login", "destination": "/auth/login.html" },
+        { "source": "/login/", "destination": "/auth/login.html" },
+        { "source": "/register", "destination": "/auth/register.html" },
+        { "source": "/register/", "destination": "/auth/register.html" },
+        { "source": "/forgot-password", "destination": "/auth/forgot_password.html" },
+        { "source": "/forgot-password/", "destination": "/auth/forgot_password.html" },
+        { "source": "/reset-password", "destination": "/auth/reset_password.html" },
+        { "source": "/reset-password/", "destination": "/auth/reset_password.html" },
+        { "source": "/verify-email", "destination": "/auth/verify_email.html" },
+        { "source": "/verify-email/", "destination": "/auth/verify_email.html" },
+        { "source": "/verify-certificate/(.*)", "destination": "/verify.html" },
+        { "source": "/:role(admin|teacher|student|parent|courses|library|communication|reports)", "destination": "/app.html" },
+        { "source": "/:role(admin|teacher|student|parent|courses|library|communication|reports)/(.*)", "destination": "/app.html" }
+      ]
+    },
+    "backend": {
+      "root": "backend",
+      "entrypoint": "config/wsgi.py",
+      "excludeFiles": "{tests/**,**/__pycache__/**,*.sqlite3}"
+    }
+  },
+  "rewrites": [
+    { "source": "/api/(.*)", "destination": { "service": "backend" } },
+    { "source": "/files/(.*)", "destination": { "service": "backend" } },
+    { "source": "/static/(.*)", "destination": { "service": "backend" } },
+    { "source": "/django-admin/(.*)", "destination": { "service": "backend" } },
+    { "source": "/(.*)", "destination": { "service": "frontend" } }
+  ]
 }
