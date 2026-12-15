@@ -23,7 +23,8 @@ class AssignmentSerializer(serializers.ModelSerializer):
         s = self.context.get("my_submissions", {}).get(obj.pk)
         if not s:
             return None
-        return {"id": s.id, "status": s.status, "marks": s.marks, "feedback": s.feedback if s.status != "SUBMITTED" else "", "submitted_at": s.submitted_at}
+        marks = f"{s.marks:.2f}" if s.marks is not None else None
+        return {"id": s.id, "status": s.status, "marks": marks, "feedback": s.feedback if s.status != "SUBMITTED" else "", "submitted_at": s.submitted_at}
 
     def validate_allowed_extensions(self, value):
         exts = [e.strip().lower().lstrip(".") for e in value.split(",") if e.strip()]
