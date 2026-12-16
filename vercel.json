@@ -43,8 +43,7 @@
     },
     "backend": {
       "root": "backend",
-      "entrypoint": "config/wsgi.py",
-      "excludeFiles": "{tests/**,**/__pycache__/**,*.sqlite3}"
+      "entrypoint": "config/wsgi.py"
     }
   },
   "rewrites": [
