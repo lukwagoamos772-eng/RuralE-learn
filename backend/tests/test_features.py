@@ -216,3 +216,26 @@ class DailyAIQuizTests(Base):
         self.assertEqual((res["score"], res["max_score"], res["percentage"], res["streak"]), (4, 5, 80.0, 1))
         self.assertIn("correct_answer", res["questions"][0])
         self.assertEqual(PointEvent.objects.filter(user=self.student, reason="daily_quiz_challenge").count(), 1)
+
+
+class VercelStaticAndFallbackTests(Base):
+    def test_direct_and_legacy_ui_assets_served(self):
+        self.assertEqual(self.client.get("/css/variables.css").status_code, 200)
+        self.assertEqual(self.client.get("/ui/css/variables.css").status_code, 200)
+
+    def test_backend_only_missing_frontend_dir_graceful_responses(self):
+        from django.test import Client, RequestFactory, override_settings
+        from apps.core import views as core_views
+
+        with override_settings(FRONTEND_DIR="/nonexistent_frontend_dir"):
+            c = Client(raise_request_exception=False)
+            root = c.get("/")
+            self.assertEqual(root.status_code, 200)
+            self.assertEqual(root.json()["status"], "ok")
+
+            missing = c.get("/nonexistent-page/")
+            self.assertEqual(missing.status_code, 404)
+
+            req = RequestFactory().get("/forbidden-page/")
+            self.assertEqual(core_views.forbidden(req).status_code, 403)
+            self.assertEqual(core_views.server_error(req).status_code, 500)

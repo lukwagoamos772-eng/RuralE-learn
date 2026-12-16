@@ -148,7 +148,7 @@ export function mountApp(user) {
   startNotificationPolling((n) => {
     count.textContent = n > 99 ? '99+' : String(n); count.hidden = n === 0;
     if (previous !== null && n > previous && user.preferences && user.preferences.browser_notifications === true && 'Notification' in window && Notification.permission === 'granted') {
-      new Notification('RuralLearn', { body: 'You have new notifications.', icon: '/ui/assets/icons/icon-192.png' });
+      new Notification('RuralLearn', { body: 'You have new notifications.', icon: '/assets/icons/icon-192.png' });
     }
     previous = n;
   });

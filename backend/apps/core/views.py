@@ -36,6 +36,22 @@ def ui_file(request, path):
     return _read(path)
 
 
+def asset_file(prefix: str):
+    """Serve static frontend assets under direct top-level directories (css, js, assets)."""
+    @require_GET
+    def view(request, path):
+        return _read(f"{prefix}/{path}")
+
+    return view
+
+
+def _read_or_fallback(rel: str, status: int, fallback: str):
+    try:
+        return _read(rel, status=status)
+    except Http404:
+        return HttpResponse(fallback, status=status)
+
+
 @require_GET
 def service_worker(request):
     resp = _read("service-worker.js")
@@ -52,6 +68,14 @@ def manifest(request):
 def static_page(name: str):
     @require_GET
     def view(request, **kwargs):
+        if name == "index.html" and not os.path.isdir(settings.FRONTEND_DIR):
+            return JsonResponse({
+                "service": "RuralLearn API",
+                "status": "ok",
+                "version": settings.APP_VERSION,
+                "health": "/api/v1/health/",
+                "docs": "/api/docs/",
+            })
         return _read(name)
 
     return view
@@ -64,7 +88,7 @@ def role_page(request, role, rest=""):
     if not user.is_authenticated:
         return HttpResponseRedirect(f"/login/?next={request.path}")
     if ROLE_PREFIX.get(user.role) != role:
-        return _read("errors/403.html", status=403)
+        return _read_or_fallback("errors/403.html", 403, "Permission denied")
     return _read("app.html")
 
 
@@ -80,22 +104,19 @@ def _wants_json(request) -> bool:
 def not_found(request, exception=None):
     if _wants_json(request):
         return JsonResponse({"success": False, "message": "Not found.", "errors": {}}, status=404)
-    return _read("errors/404.html", status=404)
+    return _read_or_fallback("errors/404.html", 404, "Not found")
 
 
 def forbidden(request, exception=None):
     if _wants_json(request):
         return JsonResponse({"success": False, "message": "Permission denied.", "errors": {}}, status=403)
-    return _read("errors/403.html", status=403)
+    return _read_or_fallback("errors/403.html", 403, "Permission denied")
 
 
 def server_error(request):
     if _wants_json(request):
         return JsonResponse({"success": False, "message": "Server error.", "errors": {}}, status=500)
-    try:
-        return _read("errors/500.html", status=500)
-    except Http404:
-        return HttpResponse("Server error", status=500)
+    return _read_or_fallback("errors/500.html", 500, "Server error")
 
 
 # ---------------------------------------------------------------- private file endpoints (session auth)

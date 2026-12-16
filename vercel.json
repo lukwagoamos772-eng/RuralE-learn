@@ -13,7 +13,7 @@
         }
       ],
       "rewrites": [
-        { "source": "/ui/(.*)", "destination": "/$1" },
+        { "source": "/ui/:path*", "destination": "/:path*" },
         { "source": "/about", "destination": "/about.html" },
         { "source": "/about/", "destination": "/about.html" },
         { "source": "/contact", "destination": "/contact.html" },
@@ -36,9 +36,9 @@
         { "source": "/reset-password/", "destination": "/auth/reset_password.html" },
         { "source": "/verify-email", "destination": "/auth/verify_email.html" },
         { "source": "/verify-email/", "destination": "/auth/verify_email.html" },
-        { "source": "/verify-certificate/(.*)", "destination": "/verify.html" },
+        { "source": "/verify-certificate/:id*", "destination": "/verify.html" },
         { "source": "/:role(admin|teacher|student|parent|courses|library|communication|reports)", "destination": "/app.html" },
-        { "source": "/:role(admin|teacher|student|parent|courses|library|communication|reports)/(.*)", "destination": "/app.html" }
+        { "source": "/:role(admin|teacher|student|parent|courses|library|communication|reports)/:rest*", "destination": "/app.html" }
       ]
     },
     "backend": {
