@@ -2,55 +2,66 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "services": {
     "frontend": {
-      "root": "frontend",
-      "headers": [
-        {
-          "source": "/service-worker.js",
-          "headers": [
-            { "key": "Service-Worker-Allowed", "value": "/" },
-            { "key": "Cache-Control", "value": "no-cache" }
-          ]
-        }
-      ],
-      "rewrites": [
-        { "source": "/ui/:path*", "destination": "/:path*" },
-        { "source": "/about", "destination": "/about.html" },
-        { "source": "/about/", "destination": "/about.html" },
-        { "source": "/contact", "destination": "/contact.html" },
-        { "source": "/contact/", "destination": "/contact.html" },
-        { "source": "/faq", "destination": "/faq.html" },
-        { "source": "/faq/", "destination": "/faq.html" },
-        { "source": "/terms", "destination": "/terms.html" },
-        { "source": "/terms/", "destination": "/terms.html" },
-        { "source": "/privacy", "destination": "/privacy.html" },
-        { "source": "/privacy/", "destination": "/privacy.html" },
-        { "source": "/offline", "destination": "/offline.html" },
-        { "source": "/offline/", "destination": "/offline.html" },
-        { "source": "/login", "destination": "/auth/login.html" },
-        { "source": "/login/", "destination": "/auth/login.html" },
-        { "source": "/register", "destination": "/auth/register.html" },
-        { "source": "/register/", "destination": "/auth/register.html" },
-        { "source": "/forgot-password", "destination": "/auth/forgot_password.html" },
-        { "source": "/forgot-password/", "destination": "/auth/forgot_password.html" },
-        { "source": "/reset-password", "destination": "/auth/reset_password.html" },
-        { "source": "/reset-password/", "destination": "/auth/reset_password.html" },
-        { "source": "/verify-email", "destination": "/auth/verify_email.html" },
-        { "source": "/verify-email/", "destination": "/auth/verify_email.html" },
-        { "source": "/verify-certificate/:id*", "destination": "/verify.html" },
-        { "source": "/:role(admin|teacher|student|parent|courses|library|communication|reports)", "destination": "/app.html" },
-        { "source": "/:role(admin|teacher|student|parent|courses|library|communication|reports)/:rest*", "destination": "/app.html" }
-      ]
+      "root": "frontend"
     },
     "backend": {
       "root": "backend",
       "entrypoint": "config/wsgi.py"
     }
   },
+  "headers": [
+    {
+      "source": "/service-worker.js",
+      "headers": [
+        { "key": "Service-Worker-Allowed", "value": "/" },
+        { "key": "Cache-Control", "value": "no-cache" }
+      ]
+    }
+  ],
   "rewrites": [
     { "source": "/api/(.*)", "destination": { "service": "backend" } },
     { "source": "/files/(.*)", "destination": { "service": "backend" } },
     { "source": "/static/(.*)", "destination": { "service": "backend" } },
     { "source": "/django-admin/(.*)", "destination": { "service": "backend" } },
+    { "source": "/about", "destination": { "service": "frontend", "path": "/about.html" } },
+    { "source": "/about/", "destination": { "service": "frontend", "path": "/about.html" } },
+    { "source": "/contact", "destination": { "service": "frontend", "path": "/contact.html" } },
+    { "source": "/contact/", "destination": { "service": "frontend", "path": "/contact.html" } },
+    { "source": "/faq", "destination": { "service": "frontend", "path": "/faq.html" } },
+    { "source": "/faq/", "destination": { "service": "frontend", "path": "/faq.html" } },
+    { "source": "/terms", "destination": { "service": "frontend", "path": "/terms.html" } },
+    { "source": "/terms/", "destination": { "service": "frontend", "path": "/terms.html" } },
+    { "source": "/privacy", "destination": { "service": "frontend", "path": "/privacy.html" } },
+    { "source": "/privacy/", "destination": { "service": "frontend", "path": "/privacy.html" } },
+    { "source": "/offline", "destination": { "service": "frontend", "path": "/offline.html" } },
+    { "source": "/offline/", "destination": { "service": "frontend", "path": "/offline.html" } },
+    { "source": "/login", "destination": { "service": "frontend", "path": "/auth/login.html" } },
+    { "source": "/login/", "destination": { "service": "frontend", "path": "/auth/login.html" } },
+    { "source": "/register", "destination": { "service": "frontend", "path": "/auth/register.html" } },
+    { "source": "/register/", "destination": { "service": "frontend", "path": "/auth/register.html" } },
+    { "source": "/forgot-password", "destination": { "service": "frontend", "path": "/auth/forgot_password.html" } },
+    { "source": "/forgot-password/", "destination": { "service": "frontend", "path": "/auth/forgot_password.html" } },
+    { "source": "/reset-password", "destination": { "service": "frontend", "path": "/auth/reset_password.html" } },
+    { "source": "/reset-password/", "destination": { "service": "frontend", "path": "/auth/reset_password.html" } },
+    { "source": "/verify-email", "destination": { "service": "frontend", "path": "/auth/verify_email.html" } },
+    { "source": "/verify-email/", "destination": { "service": "frontend", "path": "/auth/verify_email.html" } },
+    { "source": "/verify-certificate/(.*)", "destination": { "service": "frontend", "path": "/verify.html" } },
+    { "source": "/admin", "destination": { "service": "frontend", "path": "/app.html" } },
+    { "source": "/admin/(.*)", "destination": { "service": "frontend", "path": "/app.html" } },
+    { "source": "/teacher", "destination": { "service": "frontend", "path": "/app.html" } },
+    { "source": "/teacher/(.*)", "destination": { "service": "frontend", "path": "/app.html" } },
+    { "source": "/student", "destination": { "service": "frontend", "path": "/app.html" } },
+    { "source": "/student/(.*)", "destination": { "service": "frontend", "path": "/app.html" } },
+    { "source": "/parent", "destination": { "service": "frontend", "path": "/app.html" } },
+    { "source": "/parent/(.*)", "destination": { "service": "frontend", "path": "/app.html" } },
+    { "source": "/courses", "destination": { "service": "frontend", "path": "/app.html" } },
+    { "source": "/courses/(.*)", "destination": { "service": "frontend", "path": "/app.html" } },
+    { "source": "/library", "destination": { "service": "frontend", "path": "/app.html" } },
+    { "source": "/library/(.*)", "destination": { "service": "frontend", "path": "/app.html" } },
+    { "source": "/communication", "destination": { "service": "frontend", "path": "/app.html" } },
+    { "source": "/communication/(.*)", "destination": { "service": "frontend", "path": "/app.html" } },
+    { "source": "/reports", "destination": { "service": "frontend", "path": "/app.html" } },
+    { "source": "/reports/(.*)", "destination": { "service": "frontend", "path": "/app.html" } },
     { "source": "/(.*)", "destination": { "service": "frontend" } }
   ]
 }

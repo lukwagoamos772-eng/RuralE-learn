@@ -239,3 +239,9 @@ class VercelStaticAndFallbackTests(Base):
             req = RequestFactory().get("/forbidden-page/")
             self.assertEqual(core_views.forbidden(req).status_code, 403)
             self.assertEqual(core_views.server_error(req).status_code, 500)
+
+        with override_settings(FRONTEND_DIR="/nonexistent_frontend_dir", SITE_URL="https://e-rurallearn.vercel.app", ALLOWED_HOSTS=[".vercel.app", "testserver"]):
+            c = Client(raise_request_exception=False)
+            redir = c.get("/student/dashboard/", HTTP_HOST="elearningplatform-tawny.vercel.app")
+            self.assertEqual(redir.status_code, 302)
+            self.assertEqual(redir["Location"], "https://e-rurallearn.vercel.app/student/dashboard/")

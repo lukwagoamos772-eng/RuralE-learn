@@ -49,15 +49,27 @@ _version_file = PROJECT_ROOT / "VERSION"
 APP_VERSION = _version_file.read_text().strip() if _version_file.exists() else "1.0.0"
 
 IS_VERCEL = env_bool("VERCEL", False)
-_default_data_dir = os.path.join(tempfile.gettempdir(), "rurallearn_data") if IS_VERCEL else str(PROJECT_ROOT / "data")
-DATA_DIR = Path(env("DATA_DIR", _default_data_dir))
-DATA_DIR.mkdir(parents=True, exist_ok=True)
+_vercel_tmp_data = Path(tempfile.gettempdir()) / "rurallearn_data"
+_default_data_dir = str(_vercel_tmp_data) if IS_VERCEL else str(PROJECT_ROOT / "data")
+
+
+def _ensure_dir(raw_path: str, fallback: Path) -> Path:
+    path = Path(raw_path)
+    try:
+        path.mkdir(parents=True, exist_ok=True)
+        return path
+    except OSError:
+        if not IS_VERCEL:
+            raise
+        fallback.mkdir(parents=True, exist_ok=True)
+        return fallback
+
+
+DATA_DIR = _ensure_dir(env("DATA_DIR", _default_data_dir), _vercel_tmp_data)
 FRONTEND_DIR = Path(env("FRONTEND_DIR", str(PROJECT_ROOT / "frontend")))
-MEDIA_ROOT = Path(env("MEDIA_ROOT", str(DATA_DIR / "media")))
+MEDIA_ROOT = _ensure_dir(env("MEDIA_ROOT", str(DATA_DIR / "media")), _vercel_tmp_data / "media")
 STATIC_ROOT = Path(env("STATIC_ROOT", str(DATA_DIR / "staticfiles")))
-BACKUP_DIR = Path(env("BACKUP_DIR", str(DATA_DIR / "backups")))
-for _d in (MEDIA_ROOT, BACKUP_DIR):
-    _d.mkdir(parents=True, exist_ok=True)
+BACKUP_DIR = _ensure_dir(env("BACKUP_DIR", str(DATA_DIR / "backups")), _vercel_tmp_data / "backups")
 MEDIA_URL = "/media/"  # never served publicly; files go through permission-checked views
 STATIC_URL = "/static/"
 

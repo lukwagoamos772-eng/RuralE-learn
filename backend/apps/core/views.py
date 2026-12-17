@@ -65,17 +65,35 @@ def manifest(request):
     return _read("manifest.json")
 
 
+def _frontend_redirect_if_split(request):
+    """If backend is deployed without frontend/ and SITE_URL points to another host, redirect browser pages there."""
+    if os.path.isdir(settings.FRONTEND_DIR):
+        return None
+    site_url = getattr(settings, "SITE_URL", "").rstrip("/")
+    if not site_url.startswith(("http://", "https://")):
+        return None
+    from urllib.parse import urlparse
+
+    target_host = urlparse(site_url).netloc
+    if target_host and target_host != request.get_host():
+        return HttpResponseRedirect(f"{site_url}{request.get_full_path()}")
+    return None
+
+
 def static_page(name: str):
     @require_GET
     def view(request, **kwargs):
-        if name == "index.html" and not os.path.isdir(settings.FRONTEND_DIR):
-            return JsonResponse({
-                "service": "RuralLearn API",
-                "status": "ok",
-                "version": settings.APP_VERSION,
-                "health": "/api/v1/health/",
-                "docs": "/api/docs/",
-            })
+        if not os.path.isdir(settings.FRONTEND_DIR):
+            if name == "index.html":
+                return JsonResponse({
+                    "service": "RuralLearn API",
+                    "status": "ok",
+                    "version": settings.APP_VERSION,
+                    "health": "/api/v1/health/",
+                    "docs": "/api/docs/",
+                })
+            if (redir := _frontend_redirect_if_split(request)) is not None:
+                return redir
         return _read(name)
 
     return view
@@ -84,6 +102,8 @@ def static_page(name: str):
 @require_GET
 def role_page(request, role, rest=""):
     """Server-side role routing: a user can only load the shell for their own role."""
+    if (redir := _frontend_redirect_if_split(request)) is not None:
+        return redir
     user = request.user
     if not user.is_authenticated:
         return HttpResponseRedirect(f"/login/?next={request.path}")
