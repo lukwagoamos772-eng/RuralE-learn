@@ -3,7 +3,16 @@ from django.core.exceptions import ImproperlyConfigured
 
 from .base import *  # noqa: F401,F403
 from .base import ALLOWED_HOSTS as _HOSTS
-from .base import BASE_DIR, CSRF_TRUSTED_ORIGINS as _CSRF, DATA_DIR, IS_VERCEL, SECRET_KEY as _SECRET, env, env_bool
+from .base import (
+    BASE_DIR,
+    CORS_ALLOWED_ORIGIN_REGEXES as _CORS_REGEXES,
+    CSRF_TRUSTED_ORIGINS as _CSRF,
+    DATA_DIR,
+    IS_VERCEL,
+    SECRET_KEY as _SECRET,
+    env,
+    env_bool,
+)
 
 DEBUG = False
 SECRET_KEY = _SECRET
@@ -18,10 +27,15 @@ if IS_VERCEL:
         if _h and _h not in ALLOWED_HOSTS:
             ALLOWED_HOSTS.append(_h)
     CSRF_TRUSTED_ORIGINS = list(_CSRF)
+    if "https://*.vercel.app" not in CSRF_TRUSTED_ORIGINS:
+        CSRF_TRUSTED_ORIGINS.append("https://*.vercel.app")
     for _host_var in ("VERCEL_URL", "VERCEL_BRANCH_URL", "VERCEL_PROJECT_PRODUCTION_URL"):
         _h = env(_host_var)
         if _h and f"https://{_h}" not in CSRF_TRUSTED_ORIGINS:
             CSRF_TRUSTED_ORIGINS.append(f"https://{_h}")
+    CORS_ALLOWED_ORIGIN_REGEXES = list(_CORS_REGEXES)
+    if r"^https://.*\.vercel\.app$" not in CORS_ALLOWED_ORIGIN_REGEXES:
+        CORS_ALLOWED_ORIGIN_REGEXES.append(r"^https://.*\.vercel\.app$")
     WHITENOISE_USE_FINDERS = True
     STORAGES["staticfiles"] = {"BACKEND": "whitenoise.storage.StaticFilesStorage"}  # noqa: F405
 elif not env("ALLOWED_HOSTS"):
